@@ -1,0 +1,44 @@
+swagger: '2.0'
+info:
+  title: Image Processing API
+  description: API to upload images for processing
+  version: 1.0.0
+schemes:
+  - https
+produces:
+  - application/json
+securityDefinitions:
+  api_key:
+    type: "apiKey"
+    name: "key"
+    in: "query"
+security:
+  - api_key: []
+paths:
+  /v1/images/upload:
+    post:
+      summary: Upload an image
+      operationId: uploadImage
+      x-google-backend:
+        address: ${upload_function_url}
+      consumes:
+        - multipart/form-data
+      parameters:
+        - in: formData
+          name: file
+          type: file
+          description: The image file to upload
+          required: true
+      responses:
+        '202':
+          description: Image accepted for processing
+        '400':
+          description: Bad request
+        '403':
+          description: Forbidden
+        '429':
+          description: Too many requests
+      x-google-quota:
+        limit:
+          requests: 20
+        unit: "1m"
